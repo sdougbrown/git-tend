@@ -26,18 +26,39 @@ The daemon also tracks an "offline" state separately from "stuck." If a fetch or
 
 **Prerequisites:** macOS or Linux, and **git 2.13 or newer** on `PATH`. The binary is statically compiled apart from that. 2.13 is where `git rev-parse --absolute-git-dir`, which the daemon uses to find the repository, arrives; deletions have been staged by a pathspec `git add` since 2.0.
 
-Download a release binary from the [releases page](https://github.com/sdougbrown/git-tend/releases/latest) and put it on your `PATH`. Replace `<os>` with `darwin` or `linux` and `<arch>` with `arm64` or `amd64`:
+### Homebrew (macOS)
 
 ```sh
-mkdir -p ~/.local/bin
-curl -L -o ~/.local/bin/git-tend \
-  https://github.com/sdougbrown/git-tend/releases/latest/download/git-tend_<os>_<arch>
-chmod +x ~/.local/bin/git-tend
+brew install sdougbrown/tap/git-tend
 ```
+
+### mise (macOS and Linux)
+
+```sh
+mise use -g github:sdougbrown/git-tend
+```
+
+### Install script (macOS and Linux)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/sdougbrown/git-tend/main/install.sh | sh
+```
+
+The script downloads the release archive for your platform, verifies its SHA-256 checksum, and installs `git-tend` to `~/.local/bin` (override with `BINDIR=/usr/local/bin`).
+
+### Linux packages (`.deb` / `.rpm`)
+
+Download `.deb` or `.rpm` packages from [GitHub Releases](https://github.com/sdougbrown/git-tend/releases/latest).
 
 Verify with `git-tend --version`.
 
-Or build from source (requires Go 1.22 or later):
+### Build from source (requires Go 1.26 or later)
+
+```sh
+go install github.com/sdougbrown/git-tend/cmd/git-tend@latest
+```
+
+Or clone and build:
 
 ```sh
 git clone https://github.com/sdougbrown/git-tend
