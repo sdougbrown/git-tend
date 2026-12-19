@@ -56,7 +56,7 @@ nfpms:
     package_name: git-tend
     vendor: sdougbrown
     homepage: https://github.com/sdougbrown/git-tend
-    maintainer: Doug Brown <https://github.com/sdougbrown>
+    maintainer: Doug Brown <doug@github.douggo.com>
     description: Tend to your git garden automatically
     license: MIT
     formats:
